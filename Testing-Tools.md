@@ -13,5 +13,6 @@ This page contains some standard test utilities that can be helpful when testing
 
 - http://www.youtube.com/watch?v=1UR6klggoJo&feature=player_embedded - Video blocked due to copyright issues in the US (just to test error message)
 - http://www.youtube.com/watch?v=F4P3j8dh2ro - Video blocked in the US (just to test error message)
-- http://www.youtube.com/watch?v=7vMUvgce_5s - With flashblock enabled, this is a fun one to test because embedding is disabled on this video (so we can't use get_video_info)
+- http://www.youtube.com/watch?v=7vMUvgce_5s - Hitler rants about all the Hitler rants
+- http://www.youtube.com/watch?v=6TT19cB0NTM - Embedding is disabled on this video (so we can't use get_video_info)
 - http://www.youtube.com/watch?v=JL6Wasm2J-8 - Has a forward slash in the filename (fun to test `saveVideo()`)
