@@ -21,4 +21,7 @@ If you have *any* feedback, please [contact us](http://jhartz.github.io/mp4downl
 Some more internal things for developers to test:
 - Pref migration (1.3.0 -> 1.3.3, 1.3.2 -> 1.3.3)
 - `#!` URLs for FB vids (including on video.php, photo.php, and URLs that look like they're going to one of those but actually aren't); and test each occurrence in code
-- HTML5 players, *AND* HTML5 embeds?
+- HTML5 players, *AND* HTML5 embeds? (on ALL supported sites)
+- All changes from `var` to `let` and check where we should change more (like in `mp4download()` and all for loops, like in `getEmbeddedVideos()`)
+    - Test the `let`s in AJAX funcs, etc., plus a general search throughout the codebase for other places where they might exist
+- Test 1080p videos from Dailymotion (well, everything from Dailymotion)
