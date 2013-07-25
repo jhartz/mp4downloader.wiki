@@ -8,8 +8,8 @@ This page contains some standard test utilities that can be helpful when testing
 
 ### Individual Videos
 
-- http://www.youtube.com/watch?v=1UR6klggoJo&feature=player_embedded - Video blocked due to copyright issues in the US (just to test error message)
-- http://www.youtube.com/watch?v=F4P3j8dh2ro - Video blocked in the US (just to test error message)
+- http://www.youtube.com/watch?v=1UR6klggoJo&feature=player_embedded - video blocked due to copyright issues in the US (for testing error message)
+- http://www.youtube.com/watch?v=F4P3j8dh2ro - unavailable video (for testing error message)
 - http://www.youtube.com/watch?v=7vMUvgce_5s - Hitler rants about all the Hitler rants
-- http://www.youtube.com/watch?v=6TT19cB0NTM - blocked due to copyright (test error message)
+- http://www.youtube.com/watch?v=6TT19cB0NTM - blocked due to copyright (for testing error message)
 - http://www.youtube.com/watch?v=JL6Wasm2J-8 - Has a forward slash in the filename (fun to test `saveVideo()`)
