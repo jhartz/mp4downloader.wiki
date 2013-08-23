@@ -21,8 +21,11 @@ This page aims to list every single thing that MP4 Downloader can do. (So there 
 - Download embedded playlists (TODO)
 - Download videos in HD (`YT`, `DM`, `V`)
 
+Browsers:
+
 - Firefox 3.0 - Nightly
 - SeaMonkey
 
-- Flashblock support
-- HTTPS Everywhere support
+Compatibility with Other Add-ons:
+- Flashblock
+- HTTPS Everywhere
