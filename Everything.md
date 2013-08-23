@@ -24,7 +24,7 @@ This page aims to list every single thing that MP4 Downloader can do. (So there 
 Browsers:
 
 - Firefox 3.0 - Nightly
-- SeaMonkey
+- SeaMonkey 2.0 - latest
 
 Compatibility with Other Add-ons:
 - Flashblock
