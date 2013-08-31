@@ -10,6 +10,7 @@ This page contains some standard test utilities that can be helpful when testing
 
 - http://www.youtube.com/watch?v=7vMUvgce_5s - Hitler rants about all the Hitler rants
 - http://www.youtube.com/watch?v=JL6Wasm2J-8 - Has a forward slash in the filename (fun to test `saveVideo()`)
+- http://www.youtube.com/watch?v=BaW_jenozKc - Lots of weird characters in filename
 
 Error message tests:
 
