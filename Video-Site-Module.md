@@ -22,12 +22,25 @@ function | description
 
 ### Video Formats Array
 
-in order of quality (highest to lowest), using quality parameters (see below).
+in order of quality (highest to lowest), using [quality values](#quality-value).
 
-### Quality parameter
+### Quality Value
 
 parameter | value
 ----------|------
 0 | normal quality
 1 | highest quality
-any string | site-specific (from getVideoFormats or detectVideos)
+any string | site-specific (from `getVideoFormats(...)` or `detectVideos(...)`)
+
+### saveVideo Options
+
+This is an object with any or all of the following options:
+
+key | value
+----|------
+url | The URL of the actual MP4 video file
+referrer | The URL of the video page
+title | The title of the video
+author | The author of the video
+site | The site from which the video was downloaded (should always be the same inside the module)
+quality | The quality that the video was downloaded in (either 0 or 1; see [Quality Value](#quality-value))
