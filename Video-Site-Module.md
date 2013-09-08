@@ -10,7 +10,9 @@ Each video site module should export an object with the same name as the file (w
 
 The object exported above via `EXPORTED_SYMBOLS` should define these functions:
 
-`detectVideos(contentWindow)` | return an array of possible video formats detected (in order of quality) or false
+function                              | description
+--------------------------------------|------------
+`detectVideos(contentWindow)`         | return an array of possible video formats detected (in order of quality) or false
 `detectEmbeddedVideos(contentWindow)` | true/false (indicating if there are any)... func to add btn below in util.jsm
 
 - `isVideoLink(url)` - true/false
