@@ -1,6 +1,6 @@
 MP4 Downloader stores info and code for individual video sites in a Video Site Module. These modules are located in `modules/sites/` in the MP4 Downloader codebase. For more on JavaScript Code Modules in Firefox extensions, see [JavaScript Code Modules on MDN](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Using).
 
-## `EXPORTED_SYMBOLS`
+## EXPORTED_SYMBOLS
 
 Each video site module should export an object with the same name as the file (without the `.jsm`). This name should be a lowercase, alphanumerical representation of the site name. Example:
 
