@@ -22,7 +22,7 @@ function | description
 
 ### Video Formats Array
 
-in order of quality (highest to lowest), using [quality values](#quality-value).
+in order of quality (highest to lowest), using [quality values](Video-Site-Module#quality-value).
 
 ### Quality Value
 
@@ -43,4 +43,4 @@ referrer | The URL of the video page
 title | The title of the video
 author | The author of the video
 site | The site from which the video was downloaded (should always be the same inside the module)
-quality | The quality that the video was downloaded in (either 0 or 1; see [Quality Value](#quality-value))
+quality | The quality that the video was downloaded in (either 0 or 1; see [Quality Value](Video-Site-Module#quality-value))
