@@ -12,11 +12,22 @@ The object exported above via `EXPORTED_SYMBOLS` should define these functions:
 
 function | description
 ---------|------------
-`detectVideos(contentWindow) | return an array of possible video formats detected (in order of quality) or false
-`detectEmbeddedVideos(contentWindow)` | true/false (indicating if there are any)... func to add btn below in util.jsm
+`detectVideos(contentWindow) | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
+`detectEmbeddedVideos(contentWindow)` | Detect any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
+`isVideoLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return `true`. If not, return `false`.
+`getVideoFormats(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
+`downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo.
+`downloadVideoByID(video id, referrer, quality)` | Return params for saveVideo.
+`downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo.
 
-- `isVideoLink(url)` - true/false
-- `getVideoFormats(video id, referrer)` - array of possible video formats detected
-- `downloadVideoByWindow(contentWindow, quality)` - params for saveVideo
-- `downloadVideoByID(video id, referrer, quality)` - params for saveVideo
-- `downloadVideoByLink(url, referrer, quality)` - params for saveVideo
+### Video Formats Array
+
+in order of quality (highest to lowest), using quality parameters (see below).
+
+### Quality parameter
+
+parameter | value
+----------|------
+0 | normal quality
+1 | highest quality
+any string | site-specific (from getVideoFormats or detectVideos)
