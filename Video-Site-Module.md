@@ -22,7 +22,12 @@ function | description
 
 ### Video Formats Array
 
-in order of quality (highest to lowest), using [quality values](Video-Site-Module#quality-value).
+This is an array of objects, each representing a particular video quality. They should be in order from highest quality to lowest quality. Each object in the array should have these keys:
+
+key | value
+----|------
+name | human-readable name (ie. 420p, 1080p, etc.)
+quality | [quality value](Video-Site-Module#quality-value)
 
 ### Quality Value
 
@@ -44,3 +49,7 @@ title | The title of the video
 author | The author of the video
 site | The site from which the video was downloaded (should always be the same inside the module)
 quality | The quality that the video was downloaded in (either 0 or 1; see [Quality Value](Video-Site-Module#quality-value))
+
+## Loading the Module
+
+For each module, add an entry to the `SITE_MODULES` array in `util.jsm` (this entry should be the same as the file name (without the `.jsm`) and the EXPORTED_SYMBOLS object).
