@@ -17,7 +17,7 @@ function | description
 `isVideoLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return `true`. If not, return `false`.
 `getVideoFormats(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
 `downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo.
-`downloadVideoByID(video id, referrer, quality)` | Return params for saveVideo.
+`downloadVideoById(video id, referrer, quality)` | Return params for saveVideo.
 `downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo.
 
 ### Video Formats Array
