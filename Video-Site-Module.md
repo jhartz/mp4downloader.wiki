@@ -12,13 +12,13 @@ The object exported above via `EXPORTED_SYMBOLS` should define these functions:
 
 function | description
 ---------|------------
-`detectVideos(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
-`detectEmbeddedVideos(contentWindow)` | Detect any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
-`isVideoLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return `true`. If not, return `false`.
-`getVideoFormats(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
-`downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo.
-`downloadVideoById(video id, referrer, quality)` | Return params for saveVideo.
-`downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo.
+`getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
+`getFormatsById(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
+`isVideoLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
+`downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see below).
+`downloadVideoById(video id, referrer, quality)` | Return params for saveVideo (see below).
+`downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo (see below).
+`detectEmbeddedVideos(contentWindow)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
 
