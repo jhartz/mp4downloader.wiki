@@ -14,7 +14,7 @@ function | description
 ---------|------------
 `getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
 `getFormatsById(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
-`isVideoLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
+`getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
 `downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see below).
 `downloadVideoById(video id, referrer, quality)` | Return params for saveVideo (see below).
 `downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo (see below).
