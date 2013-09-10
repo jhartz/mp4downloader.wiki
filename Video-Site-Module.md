@@ -15,9 +15,9 @@ function | description
 `getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
 `getFormatsById(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
 `getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
-`downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see below).
-`downloadVideoById(video id, referrer, quality)` | Return params for saveVideo (see below).
-`downloadVideoByLink(url, referrer, quality)` | Return params for saveVideo (see below).
+`downloadVideoByWindow(contentWindow, quality)` | Return a download result array (see below).
+`downloadVideoById(video id, referrer, quality)` | Return a download result array (see below).
+`downloadVideoByLink(url, referrer, quality)` | Return a download result array (see below).
 `detectEmbeddedVideos(contentWindow)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
@@ -37,9 +37,14 @@ parameter | value
 1 | highest quality
 any string | site-specific (from `getVideoFormats(...)` or `detectVideos(...)`)
 
-### saveVideo Options
+### Download Result Array
 
-This is an object with any or all of the following options:
+This is an array with two values:
+
+- success (true/false)
+- if successful, *params for saveVideo*; if unsuccessful, error message
+
+The *params for saveVideo* is an object with any or all of the following options:
 
 key | value
 ----|------
