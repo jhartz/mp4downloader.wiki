@@ -17,7 +17,6 @@ function | description
 `getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
 `downloadVideoByWindow(contentWindow, quality)` | Return a download result array (see below).
 `downloadVideoById(video id, referrer, quality)` | Return a download result array (see below).
-`downloadVideoByLink(url, referrer, quality)` | Return a download result array (see below).
 `detectEmbeddedVideos(contentWindow)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
