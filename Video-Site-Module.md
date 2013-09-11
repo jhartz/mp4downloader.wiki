@@ -8,16 +8,16 @@ Each video site module should export an object with the same name as the file (w
 
 ## Exported Functions
 
-The object exported above via `EXPORTED_SYMBOLS` should define these functions:
+The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Each receives two arguments: the first is an array of other arguments to the function and the second is a callback function that should be called with one argument (the return value).
 
 function | description
 ---------|------------
-`getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
-`getFormatsById(video id, referrer)` | Return an array of the possible formats that that video is in (see below).
-`getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
-`downloadVideoByWindow(contentWindow, quality)` | Return a download result array (see below).
-`downloadVideoById(video id, referrer, quality)` | Return a download result array (see below).
-`detectEmbeddedVideos(contentWindow)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
+`getFormatsByWindow([contentWindow], callback)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
+`getFormatsById([video id, referrer], callback)` | Return an array of the possible formats that that video is in (see below).
+`getIdFromLink([url], callback)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
+`downloadVideoByWindow([contentWindow, quality], callback)` | Return a download result array (see below).
+`downloadVideoById([video id, referrer, quality], callback)` | Return a download result array (see below).
+`detectEmbeddedVideos([contentWindow], quality)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
 
