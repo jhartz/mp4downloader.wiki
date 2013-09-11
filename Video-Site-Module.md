@@ -13,7 +13,7 @@ The object exported above via `EXPORTED_SYMBOLS` should define the functions in 
 function | description
 ---------|------------
 `getFormatsByWindow([contentWindow], callback)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see below). If not, return `false`.
-`getFormatsById([video id, referrer], callback)` | Return an array of the possible formats that that video is in (see below).
+`getFormatsById([video id, referrer], callback)` | Return an array of the possible formats that that video is in (see below), or `false` on failure.
 `getIdFromLink([url], callback)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false`.
 `downloadVideoByWindow([contentWindow, quality], callback)` | Return a download result array (see below).
 `downloadVideoById([video id, referrer, quality], callback)` | Return a download result array (see below).
