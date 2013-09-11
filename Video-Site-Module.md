@@ -2,7 +2,7 @@ MP4 Downloader stores info and code for individual video sites in a Video Site M
 
 ## Examples
 
-In order to understand a Video Site Module, examples may be the best teacher. Feel free to browse all the existing Video Site Modules in the (modules/sites/ directory)[https://github.com/jhartz/mp4downloader/tree/master/modules/sites] in the MP4 Downloader source code.
+In order to understand a Video Site Module, examples may be the best teacher. Feel free to browse all the existing Video Site Modules in the [modules/sites/ directory](https://github.com/jhartz/mp4downloader/tree/master/modules/sites) in the MP4 Downloader source code.
 
 ## EXPORTED_SYMBOLS
 
