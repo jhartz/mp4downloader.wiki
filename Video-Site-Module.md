@@ -29,7 +29,7 @@ All the API functions defined above have a callback function. This will be calle
 
 ### Error Array
 
-This is an array of strings that define an error. The first string in the array is an error message that can be presented to the user (be sure to use localizations), and the second is extra error data in case an error report is submitted (doesn't need to be localized, or even understandable by the user).
+An Error Array is an array of strings that define an error (commonly abbreviated `errarr` in the source code... "ERRor ARRay"). The first string in the array is an error message that can be presented to the user (be sure to use localizations), and the second is extra error data in case an error report is submitted (doesn't need to be localized, or even understandable by the user).
 
 ### Video Formats Array
 
