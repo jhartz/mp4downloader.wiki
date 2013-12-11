@@ -2,7 +2,7 @@ This page contains some standard test utilities that can be helpful when testing
 
 ### Embedded Videos
 
-- Some examples of embedded videos from various supported sites: http://jhartz.github.com/mp4downloader/embed-examples.html
+- Some examples of embedded videos from various supported sites: http://jhartz.github.io/mp4downloader/embed-examples.html
 - http://android-developers.blogspot.com/2011/07/new-android-market-for-phones.html - YouTube video embedded via iframe
 - http://news.cnet.com/8301-13579_3-20097156-37/the-charisma-of-steve-jobs-video-roundup/ - Tons of YouTube videos embedded via iframes
 
