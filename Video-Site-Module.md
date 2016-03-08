@@ -12,24 +12,18 @@ Each video site module should export an object with the same name as the file (w
 
 ## Exported Functions
 
-The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Each receives two arguments: the first is an array of other arguments to the function and the second is a callback function. When a function description says "return", it means to call the callback function with the first argument (the `success` argument) set to `true` and the returned data as the second argument (see *Callback Functions* below).
+The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Each returns a JavaScript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). (When it says "return" in the description, assume this means "resolve the Promise with".)
+
+If an error occurs during operation, the Promise should be rejected. The `reason` should be a new instance of `SiteError` from `utils.jsm`.
 
 function | description
 ---------|------------
-`getFormatsByWindow([contentWindow], callback)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see *Video Formats Array* below). If not, return `false` (but still return successfully).
-`getFormatsById([videoID, referrer], callback)` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
-`getIdFromLink([url], callback)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false` (but still return successfully).
-`downloadVideoByWindow([contentWindow, quality], callback)` | Return params for saveVideo (see *Params for saveVideo* below) if contentWindow represents a video page (otherwise error).
-`downloadVideoById([videoID, referrer, quality], callback)` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
-`detectEmbeddedVideos([contentWindow], callback)` | Detect and but a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
-
-### Callback Functions
-
-All the API functions defined above have a callback function. This will be called with two arguments: the first will be the status (`true` for success, `false` for error), and the second will be either an error array (if the first is `false`) or any data result (if the first is `true`).
-
-### Error Array
-
-An Error Array is an array of strings that define an error (commonly abbreviated `errarr` in the source code... "ERRor ARRay"). The first string in the array is an error message that can be presented to the user (be sure to use localizations), and the second is extra error data in case an error report is submitted (doesn't need to be localized, or even understandable by the user).
+`getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see *Video Formats Array* below). If not, return `false` (but still return successfully).
+`getFormatsById(videoID, referrer)` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
+`getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false` (but still return successfully).
+`downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see *Params for saveVideo* below) if contentWindow represents a video page (otherwise error).
+`downloadVideoById(videoID, referrer, quality)` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
+`detectEmbeddedVideos(contentWindow)` | Detect and put a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
 
 ### Video Formats Array
 
@@ -50,11 +44,11 @@ any string | site-specific (from `getFormatsBy..(...)` or `detectEmbeddedVideos(
 
 ### Params for saveVideo
 
-The *params for saveVideo* is an object with any or all of the following options:
+The *params for saveVideo* is an object with the following properties:
 
 key | value
 ----|------
-url | The URL of the actual MP4 video file
+url | The URL of the actual MP4 video file (required)
 referrer | The URL of the video page
 title | The title of the video
 author | The author of the video
@@ -63,4 +57,4 @@ quality | The quality that the video was downloaded in (either 0 or 1; see *Qual
 
 ## Loading the Module
 
-For each module, add an entry to the `SITE_MODULES` array in `util.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
+For each module, add an entry to the `SITE_MODULES` array in `utils.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
