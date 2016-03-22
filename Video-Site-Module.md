@@ -57,4 +57,4 @@ quality | The quality that the video was downloaded in (either 0 or 1; see *Qual
 
 ## Loading the Module
 
-For each module, add an entry to the `SITE_MODULES` array in `utils.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
+For each module, add an entry to the `sites` array in `modules/sites.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
