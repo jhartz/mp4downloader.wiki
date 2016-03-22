@@ -18,7 +18,7 @@ If an error occurs during operation, the Promise should be rejected. The `reason
 
 function | description
 ---------|------------
-`getFormatsByWindow(contentWindow)` | Detect if the webpage represented by contentWindow is a video page. If so, return an array of possible video formats detected (see *Video Formats Array* below). If not, return `false` (but still return successfully).
+`testWindow(contentWindow, downloadButtonCallback)` | Detect if the webpage represented by contentWindow is a video page for this site. If so, return an array of possible video formats detected (see *Video Formats Array* below), and, if `downloadButtonCallback` is not null, embed a Download button in the page that, when clicked, calls downloadButtonCallback. If the webpage is not a video page, return `false` (but still return successfully).
 `getFormatsById(videoID, referrer)` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
 `getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false` (but still return successfully).
 `downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see *Params for saveVideo* below) if contentWindow represents a video page (otherwise error).
