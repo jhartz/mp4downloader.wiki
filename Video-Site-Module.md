@@ -14,7 +14,7 @@ Each video site module should export an object with the same name as the file (w
 
 The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Each returns a JavaScript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). (When it says "return" in the description, assume this means "resolve the Promise with".)
 
-If an error occurs during operation, the Promise should be rejected. The `reason` should be a new instance of `SiteError` from `utils.jsm`.
+If an error occurs during operation, the Promise should be rejected. The `reason` should be the return value of calling `createSiteError` from `utils.jsm`.
 
 function | description
 ---------|------------
