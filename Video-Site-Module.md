@@ -1,8 +1,8 @@
-MP4 Downloader stores info and code for individual video sites in a Video Site Module. These modules are located in `modules/sites/` in the MP4 Downloader codebase. For more on JavaScript Code Modules in Firefox extensions, see [JavaScript Code Modules](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Using) on MDN.
+MP4 Downloader stores info and code for individual video sites in a Video Site Module. These modules are located in `chrome/content/modules/sites/` in the MP4 Downloader codebase. For more on JavaScript Code Modules in Firefox extensions, see [JavaScript Code Modules](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Using) on MDN.
 
 ## Examples
 
-In order to understand a Video Site Module, examples may be the best teacher. Feel free to browse all the existing Video Site Modules in the [modules/sites/ directory](https://github.com/jhartz/mp4downloader/tree/master/modules/sites) in the MP4 Downloader source code.
+In order to understand a Video Site Module, examples may be the best teacher. Feel free to browse all the existing Video Site Modules in the [chrome/content/modules/sites/ directory](https://github.com/jhartz/mp4downloader/tree/master/chrome/content/modules/sites) in the MP4 Downloader source code.
 
 ## EXPORTED_SYMBOLS
 
@@ -14,7 +14,7 @@ Each video site module should export an object with the same name as the file (w
 
 The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Each returns a JavaScript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). (When it says "return" in the description, assume this means "resolve the Promise with".)
 
-If an error occurs during operation, the Promise should be rejected. The `reason` should be the return value of calling `createSiteError` from `utils.jsm`.
+If an error occurs during operation, the Promise should be rejected. The `reason` should be the return value of calling `createSiteError` from `chrome/content/modules/utils.jsm`.
 
 function | description
 ---------|------------
@@ -23,7 +23,7 @@ function | description
 `getIdFromLink(url)` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `false` (but still return successfully).
 `downloadVideoByWindow(contentWindow, quality)` | Return params for saveVideo (see *Params for saveVideo* below) if contentWindow represents a video page (otherwise error).
 `downloadVideoById(videoID, referrer, quality)` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
-`detectEmbeddedVideos(contentWindow)` | Detect and put a button below any embedded videos inside the page, using functions from `embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
+`detectEmbeddedVideos(contentWindow)` | Detect and put a button below any embedded videos inside the page, using functions from `chrome/content/modules/embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
 
 ### Video Formats Array
 
@@ -57,4 +57,4 @@ quality | The quality that the video was downloaded in (either 0 or 1; see *Qual
 
 ## Loading the Module
 
-For each module, add an entry to the `sites` array in `modules/sites.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
+For each module, add an entry to the `sites` array in `chrome/content/modules/sites.jsm` (this entry should be the same as the file name (without the `.jsm`) and the entry in the `EXPORTED_SYMBOLS` array).
