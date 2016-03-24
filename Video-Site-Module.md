@@ -18,14 +18,14 @@ If an error occurs during operation, either an exception should be thrown or the
 
 function | return type | description
 ---------|-------------|------------
-`testWindow(contentWindow)` | `boolean` | Detect if the webpage represented by contentWindow is a video page for this site. If so, return true; otherwise, return false.
-`injectDownloadButton(contentWindow, label, tooltip, callback)` | none | Embed a Download button, labeled with `label` and with tooltip `tooltip`, in the webpage represented by contentWindow that, when clicked, calls `callback`. (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
-`getFormatsByWindow(contentWindow)` | `Promise.<Array>` | Return an array of the possible formats that the video is in (see *Video Formats Array* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
-`getFormatsById(videoID, referrer)` | `Promise.<Array>` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
-`getIdFromLink(url)` | `string|null` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `null` (but still return successfully).
-`downloadVideoByWindow(contentWindow, quality)` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
-`downloadVideoById(videoID, referrer, quality)` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
-`detectEmbeddedVideos(contentWindow)` | `boolean` | Detect and put a button below any embedded videos inside the page, using functions from `chrome/content/modules/embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
+`testWindow( contentWindow )` | `boolean` | Detect if the webpage represented by contentWindow is a video page for this site. If so, return true; otherwise, return false.
+`injectDownloadButton( contentWindow, label, tooltip, callback )` | none | Embed a Download button, labeled with `label` and with tooltip `tooltip`, in the webpage represented by contentWindow that, when clicked, calls `callback`. (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
+`getFormatsByWindow( contentWindow )` | `Promise.<Array>` | Return an array of the possible formats that the video is in (see *Video Formats Array* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
+`getFormatsById( videoID, referrer )` | `Promise.<Array>` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
+`getIdFromLink( url )` | `string|null` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `null` (but still return successfully).
+`downloadVideoByWindow( contentWindow, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
+`downloadVideoById( videoID, referrer, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
+`detectEmbeddedVideos( contentWindow )` | `boolean` | Detect and put a button below any embedded videos inside the page, using functions from `chrome/content/modules/embeds.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't (but still return successfully).
 
 ### Video Formats Array
 
