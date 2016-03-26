@@ -14,7 +14,7 @@ Each video site module should export an object with the same name as the file (w
 
 The object exported above via `EXPORTED_SYMBOLS` should define the functions in this table. Many will return a JavaScript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). (For these cases, when it says "return" in the description, assume this means "resolve the Promise with".)
 
-If an error occurs during operation, either an exception should be thrown or the Promise should be rejected. The exception (or `reason` for the promise rejection) should be the return value of calling `createSiteError` from `chrome/content/modules/utils.jsm`.
+If an error occurs during operation, either an exception should be thrown or the Promise should be rejected. The exception (or `reason` for the promise rejection) should be the return value of calling `createSiteError` from `mpUtils.jsm`.
 
 function | return type | description
 ---------|-------------|------------
@@ -25,7 +25,7 @@ function | return type | description
 `getIdFromLink( url )` | `string` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `null` (but still return successfully).
 `downloadVideoByWindow( contentWindow, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
 `downloadVideoById( videoID, referrer, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
-`detectEmbeddedVideos( contentWindow )` | `boolean` | Detect and put a button below any embedded videos inside the page, using functions from `chrome/content/modules/mpEmbedUtils.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
+`detectEmbeddedVideos( contentWindow )` | `boolean` | Detect and put a button below any embedded videos inside the page, using functions from `mpEmbedUtils.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
 
