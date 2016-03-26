@@ -19,7 +19,7 @@ If an error occurs during operation, either an exception should be thrown or the
 function | return type | description
 ---------|-------------|------------
 `testWindow( contentWindow )` | `boolean` | Detect whether the webpage represented by contentWindow is a video page for this site. If so, return true; otherwise, return false.
-`injectDownloadButton( contentWindow, label, tooltip, callback )` | none | Embed a Download button, labeled with `label` and with tooltip `tooltip`, in the webpage represented by contentWindow that, when clicked, calls `callback`. (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
+`injectDownloadButton( contentWindow, callback )` | none | Embed a Download button in the webpage represented by contentWindow that, when clicked, calls `callback`. Use the "Download" and "Download Video as MP4" localized strings from `mp4downloader.properties`. (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
 `getFormatsByWindow( contentWindow )` | `Promise.<Array>` | Return an array of the possible formats that the video is in (see *Video Formats Array* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
 `getFormatsById( videoID, referrer )` | `Promise.<Array>` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
 `getIdFromLink( url )` | `string` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `null` (but still return successfully).
