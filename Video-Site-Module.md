@@ -23,8 +23,8 @@ function | return type | description
 `getFormatsByWindow( contentWindow )` | `Promise.<Array>` | Return an array of the possible formats that the video is in (see *Video Formats Array* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
 `getFormatsById( videoID, referrer )` | `Promise.<Array>` | Return an array of the possible formats that that video is in (see *Video Formats Array* below).
 `getIdFromLink( url )` | `string` | Test if the link represented by `url` is a valid link to a video page. If so, return the video ID. If not, return `null` (but still return successfully).
-`downloadVideoByWindow( contentWindow, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
-`downloadVideoById( videoID, referrer, quality )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
+`downloadVideoByWindow( contentWindow, format )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below). (Assume that the page is a video page for this site, i.e. it has already been tested with `testWindow`.)
+`downloadVideoById( videoID, referrer, format )` | `Promise.<Object>` | Return params for saveVideo (see *Params for saveVideo* below) if successful (otherwise error).
 `detectEmbeddedVideos( contentWindow )` | `boolean` | Detect and put a button below any embedded videos inside the page, using functions from `mpEmbedUtils.jsm`. Return `true` if there are any embedded videos on the page or `false` if there aren't.
 
 ### Video Formats Array
@@ -34,7 +34,7 @@ This is an array of objects, each representing a particular video quality. They 
 key | value
 ----|------
 name | human-readable name (ie. 420p, 1080p, etc.)
-quality | [quality value](Video-Site-Module#quality-value)
+format | [quality value](Video-Site-Module#quality-value)
 
 ### Quality Value
 
